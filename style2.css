@@ -557,3 +557,17 @@ a.contact-link:hover { border-color: var(--accent); }
 .head-tools { flex-wrap: wrap; justify-content: flex-end; }
 #katFilters { padding-right: 16px; border-right: 1px solid var(--border); }
 @media (max-width: 1100px) { .head-tools { justify-content: flex-start; } #katFilters { flex-basis: 100%; border-right: 0; padding-right: 0; } }
+
+/* Skala mengikuti ukuran layar (HP dan tablet tetap 100%) */
+@media (min-width: 1025px) {
+    html { zoom: 0.8; }
+    .container { max-width: 1956px; }
+}
+@media (min-width: 1280px) { html { zoom: 0.85; } }
+@media (min-width: 1440px) { html { zoom: 0.9; } }
+@media (min-width: 2200px) { html { zoom: 1.1; } }
+/* Layar pendek: foto hero ikut mengecil supaya muat satu layar */
+@media (min-width: 1025px) and (max-height: 800px) {
+    .hero-photo { max-width: min(400px, 56vh); }
+}
+@media (max-width: 1024px) { .hero-photo { justify-self: center; } }
