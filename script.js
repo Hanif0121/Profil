@@ -33,14 +33,14 @@ const projects = [
         featured: true,
         badge: "🏆 Juara 3 · IoT Elektro Expo 2026",
         images: gallery("sentra", 3, 1),
-        description: "Sistem evakuasi darurat gedung bertingkat tanpa aplikasi ponsel. Fusi 5 sensor, skor risiko Fuzzy Logic, dan rute teraman real-time dengan algoritma A*.",
+        description: "Sistem peringatan dan pemandu evakuasi untuk gedung bertingkat. Sensor mendeteksi kondisi berbahaya, sistem menghitung tingkat risiko, lalu menunjukkan rute keluar teraman melalui lampu dan rambu tanpa memerlukan aplikasi ponsel.",
         technologies: ["ESP32", "C++", "MQTT", "Fuzzy Logic", "A*", "NE555", "CD4017BE"],
         details: [
-            "Fusi 5 sensor (MQ2, MQ7, MQ135, AHT20, BMP280) pada node ESP32.",
-            "Fuzzy Logic menghitung skor risiko, A* mencari rute evakuasi teraman secara real-time.",
-            "Penunjuk arah dua lapis: running light (NE555 + CD4017BE) dan rambu exit adaptif.",
-            "Keputusan lokal (fail-safe) saat koneksi MQTT terputus.",
-            "Web dashboard dengan denah dan heatmap risiko gedung."
+            "Membaca lima sensor (MQ2, MQ7, MQ135, AHT20, BMP280) melalui mikrokontroler ESP32.",
+            "Menghitung skor risiko dengan Fuzzy Logic dan menentukan rute evakuasi teraman dengan algoritma A*.",
+            "Menunjukkan arah evakuasi melalui lampu berjalan (NE555 dan CD4017BE) serta rambu keluar adaptif.",
+            "Tetap mengambil keputusan secara lokal ketika koneksi MQTT terputus, dan menampilkan denah serta peta risiko gedung pada dasbor web.",
+            "Meraih Juara 3 bidang Internet of Things pada Elektro Expo 2026, Politeknik Negeri Semarang."
         ]
     },
     {
@@ -52,14 +52,14 @@ const projects = [
         featured: true,
         badge: "🏆 Juara 3 · Desain Inovasi IoT 2025",
         images: gallery("safehike", 3, 2),
-        description: "Ekosistem keselamatan pendakian untuk area tanpa sinyal, menggabungkan LoRa, ESP-NOW, GPS, GSM, dan dashboard peta OpenStreetMap.",
+        description: "Sistem pemantau keselamatan pendaki di area tanpa sinyal seluler. Perangkat yang dibawa pendaki mengirimkan posisi dan sinyal darurat ke pos pemantauan sehingga petugas dapat segera bertindak.",
         technologies: ["ESP32-C3", "LoRa SX1276", "ESP-NOW", "GPS NEO-6M", "GSM", "Solar"],
         details: [
-            "3 unit hardware: Captain Unit, Member Unit, dan Unit Stasioner bertenaga surya.",
-            "Deteksi jarak antar pendaki memakai RSSI ESP-NOW.",
-            "LoRa untuk komunikasi jarak jauh di area blank spot, diteruskan ke GSM.",
-            "SOS tiga level dengan target respons ≤ 10 detik.",
-            "Auto-checkpoint di dashboard berbasis OpenStreetMap. Semifinalis RIC ERIC UNJ 2025."
+            "Terdiri atas tiga unit perangkat: unit ketua, unit anggota, dan unit stasioner bertenaga surya.",
+            "Memantau jarak antarpendaki melalui kekuatan sinyal (RSSI) ESP-NOW.",
+            "Menggunakan LoRa untuk komunikasi jarak jauh di area tanpa sinyal, kemudian meneruskan data melalui jaringan GSM.",
+            "Menyediakan sinyal darurat (SOS) tiga tingkat dengan target respons paling lama 10 detik.",
+            "Mencatat titik lintasan secara otomatis pada dasbor peta berbasis OpenStreetMap."
         ]
     },
     {
@@ -71,12 +71,12 @@ const projects = [
         featured: true,
         badge: "© Hak Cipta DJKI 2025 · Publikasi",
         images: gallery("pipa", 3, 2),
-        description: "Mendeteksi lokasi kebocoran pipa distribusi air dari analisis pola aliran di beberapa node sensor yang terhubung lewat MQTT.",
+        description: "Purwarupa sistem untuk menemukan lokasi kebocoran pada pipa distribusi air. Sensor di beberapa titik pipa membandingkan laju aliran, menunjukkan bagian yang bocor, dan memutus pompa secara otomatis.",
         technologies: ["ESP32", "MQTT", "Multi-node", "Flow Sensor", "Dashboard"],
         details: [
-            "Beberapa node sensor aliran dipasang di sepanjang jalur pipa.",
-            "Data aliran dikirim real-time lewat protokol MQTT.",
-            "Selisih pola aliran antar node dipakai untuk menentukan titik kebocoran.",
+            "Memasang sensor aliran pada empat titik yang terhubung ke ESP32.",
+            "Mengirimkan data secara langsung melalui protokol MQTT ke antarmuka web berbasis PHP.",
+            "Berhasil menentukan lokasi kebocoran pada 13 skenario simulasi dan memutus pompa dalam 1–2 detik pada pengujian skala kecil.",
             "Terdaftar sebagai Hak Cipta Program Komputer DJKI (2025) dan dipublikasikan di Majalah Ilmiah Teknologi Elektro."
         ]
     },
@@ -89,13 +89,13 @@ const projects = [
         featured: true,
         badge: "© Hak Cipta DJKI 2026 · Publikasi",
         images: gallery("airquality", 5, 3),
-        description: "Alat pemantau kualitas udara untuk wilayah industri di Karawang, lengkap dengan dashboard web dan analisis data polutan.",
+        description: "Alat pemantau kualitas udara untuk kawasan industri di Karawang. Alat mengukur partikel debu dan kondisi udara, lalu menyajikan hasilnya pada dasbor web agar mudah dipantau.",
         technologies: ["IoT", "PM2.5 Sensor", "MQTT", "Machine Learning", "Dashboard"],
         details: [
-            "Memantau PM1.0, PM2.5, PM10, suhu, kelembapan, dan tekanan udara.",
-            "Website terintegrasi IoT untuk log dan visualisasi kualitas udara.",
-            "Machine Learning untuk mengkorelasikan data sensor dengan tren polutan.",
-            "Terdaftar sebagai Hak Cipta DJKI (2026) dan dipublikasikan di Jurnal Sosial Teknologi."
+            "Mengukur PM1.0, PM2.5, PM10, suhu, kelembapan, dan tekanan udara.",
+            "Mencatat dan memvisualisasikan data pengukuran pada situs web.",
+            "Didukung penelitian korelasi data polutan dan kasus ISPA di Karawang tahun 2023; SO₂ dengan jeda satu bulan menunjukkan korelasi terkuat (r = 0,635).",
+            "Sistem akuisisi datanya terdaftar sebagai Hak Cipta DJKI (2026)."
         ]
     },
 
@@ -107,12 +107,12 @@ const projects = [
         year: "2026",
         type: ["ai", "web"],
         images: gallery("kafe", 3),
-        description: "Dashboard analitik kafe untuk melihat pelanggan yang mulai berhenti datang, performa menu, dan rekomendasi promo.",
+        description: "Dasbor analisis data untuk membantu pengelola kafe mengenali pelanggan yang mulai jarang berkunjung dan menentukan promosi yang tepat untuk menarik mereka kembali.",
         technologies: ["Data Analytics", "Dashboard", "Web"],
         details: [
-            "Ringkasan pelanggan berisiko churn beserta potensi pendapatan yang hilang.",
-            "Analisis penjualan per menu.",
-            "Rekomendasi program promo untuk menarik pelanggan kembali."
+            "Menampilkan ringkasan jumlah pelanggan, nilai penjualan, dan pelanggan yang berisiko berhenti berkunjung.",
+            "Membandingkan kinerja setiap kategori menu.",
+            "Memberikan rekomendasi promosi untuk tiap kelompok pelanggan."
         ]
     },
     {
@@ -122,12 +122,12 @@ const projects = [
         year: "2026",
         type: ["web", "ai"],
         images: gallery("sales", 3, 2),
-        description: "Sistem pemantauan tim sales: pipeline proyek, target penjualan, serta grafik dan analisis performa.",
+        description: "Sistem berbasis web untuk membantu tim penjualan mencatat peluang proyek, memantau perkembangan setiap penawaran, dan mengevaluasi pencapaian target.",
         technologies: ["Web", "Dashboard", "Data Visualization"],
         details: [
-            "Tabel pipeline proyek dengan status tiap peluang.",
-            "Dashboard ringkasan nilai penjualan dan target.",
-            "Halaman grafik dan analisis performa sales."
+            "Mengelola daftar peluang proyek beserta statusnya.",
+            "Menampilkan ringkasan nilai penawaran dan pesanan pembelian.",
+            "Menyajikan grafik untuk menganalisis kinerja penjualan."
         ]
     },
     {
@@ -137,12 +137,12 @@ const projects = [
         year: "2026",
         type: ["web", "game"],
         images: gallery("gamesd", 5),
-        description: "Game web untuk anak SD belajar bangun ruang lewat peta petualangan per kelas, kuis pasangan bentuk, dan sistem bintang.",
+        description: "Gim berbasis web untuk membantu siswa sekolah dasar mengenali bangun ruang melalui peta petualangan, kuis mencocokkan benda, dan penghargaan berupa bintang.",
         technologies: ["HTML", "CSS", "JavaScript", "Game Design"],
         details: [
-            "Peta petualangan berisi level untuk Kelas 1 sampai Kelas 6.",
-            "Kuis interaktif mencocokkan benda sehari-hari dengan bentuk bangun ruang.",
-            "Skor bintang dan layar level selesai untuk memotivasi anak."
+            "Menyediakan level sesuai jenjang kelas.",
+            "Mengajak siswa mencocokkan benda sehari-hari dengan bentuk bangun ruang.",
+            "Memberikan bintang setiap kali level diselesaikan untuk menjaga motivasi belajar."
         ]
     },
     {
@@ -152,12 +152,12 @@ const projects = [
         year: "2025",
         type: ["web"],
         images: gallery("universitas", 39, 1, [10]),
-        description: "Sistem informasi akademik berbasis web dengan modul mahasiswa, dosen, KRS, tugas, nilai, dan PMB.",
+        description: "Sistem informasi akademik berbasis web untuk mengelola data mahasiswa, dosen, mata kuliah, Kartu Rencana Studi (KRS), tugas, nilai, dan penerimaan mahasiswa baru.",
         technologies: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
         details: [
-            "Dashboard admin dengan rekap data mahasiswa dan dosen.",
-            "Manajemen mata kuliah, KRS, tugas, dan nilai.",
-            "Modul Penerimaan Mahasiswa Baru (PMB)."
+            "Menyajikan rekapitulasi data pada dasbor admin.",
+            "Menyediakan pengelolaan mata kuliah, KRS, tugas, dan nilai.",
+            "Menyediakan modul Penerimaan Mahasiswa Baru (PMB)."
         ]
     },
     {
@@ -167,7 +167,7 @@ const projects = [
         year: "2025",
         type: ["iot"],
         images: [],
-        description: "Monitoring kebiasaan duduk berbasis ESP32 dengan sensor tekanan FSR 402 dan sensor PIR.",
+        description: "Alat pemantau kebiasaan duduk berbasis ESP32 yang membaca sebaran tekanan dan keberadaan pengguna untuk menganalisis durasi serta pola duduk.",
         technologies: ["ESP32", "FSR 402", "PIR", "MQTT"],
         details: [
             "FSR 402 mendeteksi distribusi tekanan saat duduk.",
@@ -182,7 +182,7 @@ const projects = [
         year: "2025",
         type: ["ai"],
         images: [],
-        description: "Photobooth berbasis Python yang memotret otomatis saat mendeteksi gesture pinch tangan, terhubung ke Arduino.",
+        description: "Aplikasi photobooth berbasis Python yang memotret secara otomatis ketika kamera mengenali gerakan mencubit jari.",
         technologies: ["Python", "OpenCV", "MediaPipe", "Arduino"],
         details: [
             "OpenCV untuk memproses frame kamera.",
@@ -197,7 +197,7 @@ const projects = [
         year: "2025",
         type: ["iot", "web"],
         images: [],
-        description: "Dashboard sistem filtrasi udara untuk memantau PM, VOC, suhu, dan mengatur kecepatan kipas.",
+        description: "Dasbor untuk memantau kualitas udara pada sistem penyaring dan mengatur kecepatan kipasnya.",
         technologies: ["ESP32", "MQTT", "Dashboard"],
         details: [
             "Pemantauan PM dan VOC secara real-time.",
@@ -212,7 +212,7 @@ const projects = [
         year: "2025",
         type: ["iot", "web"],
         images: [],
-        description: "Kontrol relay lewat browser memakai ESP32-CAM, dengan pemantauan arus sensor ACS712.",
+        description: "Sistem pengendali sakelar listrik (relay) melalui peramban dengan ESP32-CAM, disertai pemantauan arus beban.",
         technologies: ["ESP32-CAM", "Relay", "ACS712"],
         details: [
             "Switching relay langsung dari antarmuka web.",
@@ -227,7 +227,7 @@ const projects = [
         year: "2025",
         type: ["iot"],
         images: [],
-        description: "Konsep canting batik elektrik dengan pengendalian temperatur presisi (gagasan PKM-KC).",
+        description: "Gagasan canting batik elektrik dengan pengendalian suhu agar malam tetap stabil saat membatik.",
         technologies: ["Arduino", "Control System", "Embedded"],
         details: [
             "Dikembangkan sebagai gagasan PKM Karsa Cipta.",
@@ -241,7 +241,7 @@ const projects = [
         year: "2024",
         type: ["iot"],
         images: [],
-        description: "Pemantau gas dari sampah organik untuk bahan bakar kompor, dengan pengaman otomatis saat bocor.",
+        description: "Sistem pemantau gas hasil sampah organik untuk bahan bakar kompor, dengan pengaman otomatis saat terjadi kebocoran.",
         technologies: ["ESP32", "Gas Sensor", "IoT Safety"],
         details: [
             "Memantau kadar gas hasil fermentasi sampah organik.",
@@ -256,7 +256,7 @@ const projects = [
         year: "2025",
         type: ["ai"],
         images: [],
-        description: "Konsep perangkat wearable neuro-interface yang dikembangkan bersama tim Cerebro.",
+        description: "Konsep perangkat sandang neuro-interface yang dikembangkan bersama tim Cerebro.",
         technologies: ["Wearable", "IoT", "Neurotechnology"],
         details: [
             "Kolaborasi bersama tim Cerebro.",
@@ -270,7 +270,7 @@ const projects = [
         year: "2025",
         type: ["mobile"],
         images: [],
-        description: "Aplikasi desktop manajemen transaksi dengan JavaFX dan Maven, terhubung ke MySQL.",
+        description: "Aplikasi desktop berbasis JavaFX untuk mencatat dan mengelola transaksi dengan basis data MySQL.",
         technologies: ["Java", "JavaFX", "Maven", "MySQL"],
         details: [
             "Antarmuka desktop dengan JavaFX.",
@@ -285,7 +285,7 @@ const projects = [
         year: "2025",
         type: ["mobile"],
         images: [],
-        description: "Sistem informasi vendor pernikahan multi-role: vendor, sales, pembeli, dan admin.",
+        description: "Sistem informasi yang menghubungkan vendor pernikahan, tenaga penjual, pembeli, dan admin.",
         technologies: ["Java", "Database", "UI/UX"],
         details: [
             "Peran Vendor, Sales, Pembeli, dan Admin.",
@@ -302,12 +302,12 @@ const projects = [
         year: "2021–2024",
         type: ["web", "ai"],
         images: gallery("pentaho", 20),
-        description: "Website pembelajaran dasar Pentaho (Business Intelligence & ETL) berisi materi, tutorial studi kasus, dan kuis.",
+        description: "Situs web pembelajaran dasar Pentaho, yaitu perangkat lunak pengolahan dan analisis data. Pengguna dapat mempelajari materi, mengikuti studi kasus, dan menguji pemahaman melalui kuis.",
         technologies: ["PHP", "MySQL", "HTML", "CSS", "Pentaho"],
         details: [
-            "Halaman materi pengenalan Pentaho dan konsep ETL.",
-            "Tutorial studi kasus transformasi data langkah demi langkah.",
-            "Fitur kuis dengan beberapa kategori dan halaman hasil."
+            "Menyajikan pengenalan Pentaho dan konsep ETL (ekstraksi, transformasi, dan pemuatan data).",
+            "Menyediakan panduan pemasangan dan studi kasus langkah demi langkah.",
+            "Menyediakan kuis berbatas waktu beserta halaman hasil."
         ]
     },
     {
@@ -317,12 +317,12 @@ const projects = [
         year: "2021–2024",
         type: ["web"],
         images: gallery("kesehatan", 20),
-        description: "Website layanan kesehatan untuk mendaftar, memilih dokter, dan membuat janji temu, dengan dashboard admin.",
+        description: "Situs web layanan kesehatan agar pasien dapat memilih dokter dan membuat janji temu secara daring, sementara admin mengelola persetujuan jadwal.",
         technologies: ["PHP", "MySQL", "Bootstrap"],
         details: [
-            "Login dan registrasi pasien.",
-            "Daftar dokter dan formulir booking jadwal.",
-            "Dashboard admin untuk mengelola dan menyetujui janji temu."
+            "Menyediakan pendaftaran dan masuk akun pasien.",
+            "Menampilkan daftar dokter dan formulir pemesanan jadwal.",
+            "Menyediakan dasbor untuk menyetujui atau menolak janji temu."
         ]
     },
     {
@@ -332,12 +332,12 @@ const projects = [
         year: "2021–2024",
         type: ["web"],
         images: gallery("laundry", 17),
-        description: "Aplikasi kasir laundry untuk mencatat pelanggan, paket, transaksi, dan mencetak nota.",
+        description: "Aplikasi kasir berbasis web untuk usaha penatu (laundry), mulai dari pencatatan pelanggan dan paket layanan hingga pencetakan nota.",
         technologies: ["PHP", "MySQL", "Bootstrap"],
         details: [
-            "Dashboard ringkasan data member, paket, dan outlet.",
-            "Input transaksi dengan pilihan paket dan biaya tambahan.",
-            "Cetak nota transaksi otomatis."
+            "Mengelola data pelanggan, paket, dan gerai.",
+            "Mencatat transaksi beserta biaya tambahan.",
+            "Mencetak nota dan menampilkan rekapitulasi transaksi."
         ]
     },
     {
@@ -347,12 +347,12 @@ const projects = [
         year: "2021–2024",
         type: ["web"],
         images: gallery("bukutamu", 11, 5),
-        description: "Pengelolaan data tamu perusahaan dengan check-in/check-out, foto webcam, dan laporan bulanan.",
+        description: "Sistem buku tamu digital untuk perusahaan yang mencatat kunjungan, foto tamu, serta waktu kedatangan dan kepulangan.",
         technologies: ["PHP", "MySQL", "JavaScript", "Webcam"],
         details: [
-            "Login admin dan manajemen sesi.",
-            "Data pengunjung lengkap dengan foto dari webcam.",
-            "Check-in, check-out, dan cetak laporan kunjungan bulanan."
+            "Menyimpan data dan foto pengunjung melalui kamera web.",
+            "Mencatat waktu masuk dan keluar tamu.",
+            "Mencetak laporan kunjungan bulanan."
         ]
     },
     {
@@ -362,12 +362,12 @@ const projects = [
         year: "2021–2024",
         type: ["web"],
         images: gallery("sistemkelas", 4, 4),
-        description: "Sistem peminjaman ruang lab dan kelas dengan jadwal per jam dan riwayat booking.",
+        description: "Sistem peminjaman laboratorium berbasis web untuk melihat jadwal yang tersedia, memesan ruangan, dan mencatat peminjaman inventaris.",
         technologies: ["PHP", "MySQL", "JavaScript"],
         details: [
-            "Tabel jadwal ketersediaan ruangan per jam.",
-            "Form booking ruangan dan daftar riwayat.",
-            "Informasi denah dan fasilitas ruangan."
+            "Menampilkan ketersediaan laboratorium per jam.",
+            "Menyediakan formulir pemesanan ruangan dan riwayat peminjaman.",
+            "Menyajikan denah serta informasi kapasitas ruangan."
         ]
     },
     {
@@ -377,12 +377,12 @@ const projects = [
         year: "2021–2024",
         type: ["web"],
         images: gallery("sujar", 8, 3),
-        description: "Website pembelajaran ilmu luar angkasa dengan login, pencarian materi, dan kuis.",
+        description: "Situs web pembelajaran tentang luar angkasa yang menyajikan materi video dan kuis bagi pengguna terdaftar.",
         technologies: ["HTML", "CSS", "JavaScript", "PHP"],
         details: [
-            "Login dan registrasi pengguna.",
-            "Pencarian materi luar angkasa.",
-            "Kuis interaktif dengan aturan, timer, dan skor."
+            "Menyediakan pendaftaran dan masuk akun.",
+            "Menyajikan pencarian materi berbentuk video.",
+            "Menyediakan kuis dengan penghitung waktu dan skor."
         ]
     },
     {
@@ -392,12 +392,12 @@ const projects = [
         year: "2021–2024",
         type: ["game"],
         images: gallery("gamepixel", 6, 2),
-        description: "Game platformer 2D bergaya pixel art dengan menu utama, simpan/muat permainan, dan pengaturan suara.",
+        description: "Gim petualangan dua dimensi bergaya pixel art yang dibuat dengan Unity, dengan fitur penyimpanan permainan dan pengaturan suara.",
         technologies: ["Unity", "C#", "Pixel Art"],
         details: [
-            "Menu New Game, Load Game, dan Settings.",
-            "Level dengan karakter, health bar, dan rintangan.",
-            "Pengaturan musik dan efek suara."
+            "Menyediakan menu permainan baru, muat permainan, dan pengaturan.",
+            "Menghadirkan level dengan karakter, indikator nyawa, dan rintangan.",
+            "Menyediakan pengaturan musik serta efek suara."
         ]
     },
     {
@@ -407,7 +407,7 @@ const projects = [
         year: "2021–2024",
         type: ["web"],
         images: [],
-        description: "Absensi multi-user dengan hak akses admin dan pengguna.",
+        description: "Sistem absensi berbasis web untuk mencatat kehadiran dan menyusun rekapitulasinya.",
         technologies: ["PHP", "MySQL"],
         details: ["User login dan mengisi kehadiran.", "Admin melihat rekap, membuat akun, dan ekspor laporan."]
     },
@@ -418,7 +418,7 @@ const projects = [
         year: "2021–2024",
         type: ["web"],
         images: [],
-        description: "Pengelolaan inventaris barang masuk dan keluar dengan CRUD dan laporan.",
+        description: "Sistem berbasis web untuk mencatat barang masuk, barang keluar, dan laporan persediaan.",
         technologies: ["PHP", "MySQL"],
         details: ["CRUD data barang dan supplier.", "Transaksi barang masuk/keluar dan laporan."]
     },
@@ -429,7 +429,7 @@ const projects = [
         year: "2021–2024",
         type: ["mobile"],
         images: [],
-        description: "Aplikasi mobile Ionic untuk mengelola data inventaris barang.",
+        description: "Aplikasi seluler berbasis Ionic untuk mengelola data inventaris barang.",
         technologies: ["Ionic", "Mobile"],
         details: ["Daftar, tambah, ubah, dan hapus data barang."]
     },
@@ -440,7 +440,7 @@ const projects = [
         year: "2023",
         type: ["mobile"],
         images: [],
-        description: "Aplikasi buku tamu digital berbasis Ionic V6 saat magang di PT Pipe Industri.",
+        description: "Aplikasi buku tamu digital yang dibuat saat magang di PT Pipe Industri untuk mencatat kedatangan tamu.",
         technologies: ["Ionic V6", "HTML", "CSS", "JavaScript"],
         details: ["Registrasi kedatangan tamu secara digital.", "Perancangan database sistem buku tamu."]
     }
@@ -452,7 +452,7 @@ const awards = [
         year: "2026",
         title: "IoT Elektro Expo 2026",
         org: "Politeknik Negeri Semarang",
-        desc: "Membawa SENTRA: sistem evakuasi gedung dengan fusi 5 sensor, Fuzzy Logic, dan algoritma A*.",
+        desc: "Mengajukan SENTRA, sistem pemandu evakuasi gedung yang menentukan rute keluar teraman berdasarkan pembacaan lima sensor.",
         photos: gallery("juara-sentra", 4, 3)
     },
     {
@@ -460,7 +460,7 @@ const awards = [
         year: "2025",
         title: "Desain Inovasi Produk IoT 2025",
         org: "Politeknik Negeri Semarang",
-        desc: "Prototipe generasi kedua mitigasi bencana dengan jaringan hibrida LoRa + ESP-NOW dan energi surya.",
+        desc: "Mengajukan purwarupa generasi kedua alat mitigasi bencana yang menggunakan jaringan LoRa dan ESP-NOW serta bertenaga surya.",
         photos: gallery("juara-desain", 3, 3)
     },
     {
@@ -468,7 +468,7 @@ const awards = [
         year: "2025",
         title: "RIC ERIC 2025",
         org: "Universitas Negeri Jakarta",
-        desc: "SafeHike: pemantau keselamatan pendaki di area blank spot dengan SOS 3 level.",
+        desc: "Mengajukan SafeHike, sistem pemantau keselamatan pendaki di area tanpa sinyal dengan sinyal darurat tiga tingkat.",
         photos: []
     },
     {
@@ -476,7 +476,7 @@ const awards = [
         year: "2024",
         title: "Technocorner 2024",
         org: "Universitas Gadjah Mada",
-        desc: "Sistem Biogas: pemantau gas dari sampah organik dengan pengaman kebocoran.",
+        desc: "Mengajukan sistem pemantau biogas dari sampah organik yang dilengkapi pengaman kebocoran.",
         photos: []
     }
 ];
