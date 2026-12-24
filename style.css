@@ -588,3 +588,11 @@ a.contact-link:hover { border-color: var(--accent); }
 .panitia-card p { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .panitia-card .cert-link { margin-top: auto; padding-top: 12px; }
 @media (max-width: 600px) { .panitia-grid { grid-template-columns: 1fr; } }
+
+/* Kartu kepanitiaan ringkas: foto kecil di samping teks */
+.panitia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.panitia-card { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; align-items: start; padding: 18px; }
+.panitia-card figcaption { padding: 0; align-self: stretch; }
+@media (max-width: 900px) { .panitia-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .panitia-card { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 14px; } }
+@media (max-width: 600px) { .org-photo { max-width: 220px; justify-self: center; } }

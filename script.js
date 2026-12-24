@@ -167,12 +167,12 @@ const projects = [
         year: "2025",
         type: ["iot"],
         images: [],
-        description: "Alat pemantau kebiasaan duduk berbasis ESP32 yang membaca sebaran tekanan dan keberadaan pengguna untuk menganalisis durasi serta pola duduk.",
-        technologies: ["ESP32", "FSR 402", "PIR", "MQTT"],
+        description: "Kursi pintar berbasis ESP32 untuk memantau postur dan kebiasaan duduk. Sensor load cell mengukur sebaran beban, lalu dasbor web menampilkan status postur dan lama duduk pengguna.",
+        technologies: ["ESP32", "Load Cell", "Dasbor Web"],
         details: [
-            "FSR 402 mendeteksi distribusi tekanan saat duduk.",
-            "Sensor PIR memvalidasi keberadaan pengguna.",
-            "Analisis durasi dan pola duduk harian di dashboard."
+            "Mengukur sebaran beban melalui empat load cell pada dudukan.",
+            "Memantau dukungan punggung melalui tiga sensor pada sandaran.",
+            "Menampilkan status postur, lama duduk, dan total beban pada dasbor web."
         ]
     },
     {
@@ -559,7 +559,7 @@ const FILTERS = [
     { key: "ai", label: "Data & AI" },
     { key: "iot", label: "IoT" },
     { key: "mobile", label: "Mobile & Desktop" },
-    { key: "game", label: "Game" }
+    { key: "game", label: "Gim" }
 ];
 let activeFilter = "all";
 let activeKategori = "all";
